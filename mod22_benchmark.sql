@@ -1,4 +1,4 @@
-DECLARE OR REPLACE VARIABLE target_cpt ARRAY<STRING> = array('58573', '50081');
+DECLARE OR REPLACE VARIABLE target_cpt ARRAY<STRING> = array('58573');
 DECLARE OR REPLACE VARIABLE place_of_service ARRAY<INT> = array(19, 21, 22, 24); -- https://www.cms.gov/medicare/coding-billing/place-of-service-codes/code-sets (possible marketscan uses diff codes)
 DECLARE OR REPLACE VARIABLE paid_in_network STRING = 'Y'; -- 'N', 'Y'
 DECLARE OR REPLACE VARIABLE facility_or_prof STRING = 'P'; -- 'P' for professional claims , 'F' for faciliy claims
@@ -64,15 +64,15 @@ service_year,
 mod22,
 count,
 avg_allowed_amt,
-CASE WHEN mod22 = 'Y' THEN ROUND(TRY_DIVIDE(avg_allowed_amt - n_avg, n_avg), 3) END AS avg_pct_increase,
+CASE WHEN mod22 = 'Y' THEN ROUND(TRY_DIVIDE(avg_allowed_amt - n_avg, n_avg), 3) ELSE '' END AS avg_pct_increase,
 p25_allowed_amt,
-CASE WHEN mod22 = 'Y' THEN ROUND(TRY_DIVIDE(p25_allowed_amt - n_p25, n_p25), 3) END AS p25_pct_increase,
+CASE WHEN mod22 = 'Y' THEN ROUND(TRY_DIVIDE(p25_allowed_amt - n_p25, n_p25), 3) ELSE '' END AS p25_pct_increase,
 p50_allowed_amt,
-CASE WHEN mod22 = 'Y' THEN ROUND(TRY_DIVIDE(p50_allowed_amt - n_p50, n_p50), 3) END AS p50_pct_increase,
+CASE WHEN mod22 = 'Y' THEN ROUND(TRY_DIVIDE(p50_allowed_amt - n_p50, n_p50), 3) ELSE '' END AS p50_pct_increase,
 p75_allowed_amt,
-CASE WHEN mod22 = 'Y' THEN ROUND(TRY_DIVIDE(p75_allowed_amt - n_p75, n_p75), 3) END AS p75_pct_increase,
+CASE WHEN mod22 = 'Y' THEN ROUND(TRY_DIVIDE(p75_allowed_amt - n_p75, n_p75), 3) ELSE '' END AS p75_pct_increase,
 p90_allowed_amt,
-CASE WHEN mod22 = 'Y' THEN ROUND(TRY_DIVIDE(p90_allowed_amt - n_p90, n_p90), 3) END AS p90_pct_increase,
+CASE WHEN mod22 = 'Y' THEN ROUND(TRY_DIVIDE(p90_allowed_amt - n_p90, n_p90), 3) ELSE '' END AS p90_pct_increase,
 cpt_description,
 place_of_service,
 claim_type,
